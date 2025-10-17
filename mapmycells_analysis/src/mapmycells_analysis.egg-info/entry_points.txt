@@ -1,0 +1,2 @@
+[console_scripts]
+mapmycells-analysis = mapmycells_analysis.cli:main

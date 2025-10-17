@@ -1,0 +1,107 @@
+Metadata-Version: 2.4
+Name: mapmycells-analysis
+Version: 0.1.0
+Summary: A configurable pipeline for MapMyCells analysis with multi-level performance metrics
+Author: Cellular Semantics Team
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: Topic :: Scientific/Engineering :: Bio-Informatics
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: scanpy>=1.9.0
+Requires-Dist: pandas>=1.5.0
+Requires-Dist: numpy>=1.21.0
+Requires-Dist: seaborn>=0.11.0
+Requires-Dist: matplotlib>=3.5.0
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: scipy>=1.9.0
+Requires-Dist: anndata>=0.8.0
+Requires-Dist: cell_type_mapper@ git+https://github.com/AllenInstitute/cell_type_mapper
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0.0; extra == "dev"
+Requires-Dist: black>=22.0.0; extra == "dev"
+Requires-Dist: flake8>=5.0.0; extra == "dev"
+Requires-Dist: mypy>=1.0.0; extra == "dev"
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# MapMyCells Analysis Pipeline
+
+A configurable Python pipeline for analyzing single-cell RNA-seq data using MapMyCells with multi-level performance metrics and heatmap visualizations.
+
+## Features
+
+- **Memory-efficient processing** with backed mode h5ad loading
+- **Configurable workflows** via YAML configuration
+- **Multi-level taxonomy analysis** with precision, recall, and F1 metrics
+- **Cell loss reporting** for transparency in filtering
+- **Scalable chunking** for large datasets
+- **Interactive visualizations** with customizable heatmaps
+
+## Quick Start
+
+```python
+from mapmycells_analysis import MapMyCellsPipeline
+
+# Run analysis with configuration file
+pipeline = MapMyCellsPipeline.from_config("config.yaml")
+results = pipeline.run()
+
+# Generate heatmap
+results.plot_heatmap(save_path="results/heatmap.png")
+```
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+## Requirements
+
+- Python 3.8+
+- scanpy
+- pandas
+- numpy
+- seaborn
+- matplotlib
+- pyyaml
+- cell_type_mapper
+
+## Project Structure
+
+```
+mapmycells_analysis/
+├── src/mapmycells_analysis/
+│   ├── __init__.py
+│   ├── config.py           # Configuration system
+│   ├── preprocessor.py     # Data preprocessing with backed mode
+│   ├── client.py          # MapMyCells client wrapper
+│   ├── processor.py       # Results processing and metrics
+│   ├── visualization.py   # Heatmap generation
+│   └── pipeline.py        # Main pipeline orchestrator
+├── tests/                 # Test suite
+├── examples/             # Example configurations and notebooks
+└── docs/                # Documentation
+```
+
+## Configuration
+
+See `examples/config.yaml` for detailed configuration options.
+
+## Contributing
+
+Please read IMPLEMENTATION_PLAN.md for development guidelines and known issues.

@@ -1,0 +1,269 @@
+{
+  "timestamp": "2025-10-17T11:47:40.602996",
+  "pipeline_version": "0.1.0",
+  "config": {
+    "input": "InputConfig(h5ad_path='Resources/13cbaa4d-3ebb-48da-b356-925e92147173.h5ad', annotation_column='RNA family', backed_mode=False)",
+    "processing": "ProcessingConfig(chunk_size=2000, bootstrap_threshold=0.7, mapmycells_target='WMB-taxonomy-v1', max_file_size_gb=1.0)",
+    "output": "OutputConfig(results_dir='test_results', formats=['png'], report_cell_loss=True, save_intermediate=True)",
+    "advanced": "AdvancedConfig(algorithms=['correlation'], parallel_processing=False, random_seed=42, log_level='INFO')"
+  },
+  "results_summary": {
+    "execution_time_seconds": 5.722174882888794,
+    "config": {
+      "h5ad_path": "Resources/13cbaa4d-3ebb-48da-b356-925e92147173.h5ad",
+      "annotation_column": "RNA family",
+      "bootstrap_threshold": 0.7,
+      "mapmycells_target": "WMB-taxonomy-v1",
+      "output_dir": "test_results"
+    },
+    "steps": {
+      "preprocessing": {
+        "status": "success",
+        "n_successful": 5,
+        "n_failed": 0
+      },
+      "mapping": {
+        "status": "success",
+        "n_successful": 5,
+        "n_failed": 0
+      },
+      "processing": {
+        "status": "success"
+      },
+      "visualization": {
+        "status": "success"
+      }
+    }
+  },
+  "execution_details": {
+    "preprocessing": {
+      "target_annotations": [
+        "CT",
+        "ET",
+        "IT",
+        "Pvalb",
+        "Sst"
+      ],
+      "available_annotations": [
+        "CT",
+        "ET",
+        "IT",
+        "Lamp5",
+        "NP",
+        "Pvalb",
+        "Sncg",
+        "Sst",
+        "Vip",
+        "low quality"
+      ],
+      "results": {
+        "CT": {
+          "status": "success",
+          "output_paths": [
+            "test_results/preprocessed/CT/CT_for_MapMyCells.h5ad"
+          ],
+          "is_chunked": false
+        },
+        "ET": {
+          "status": "success",
+          "output_paths": [
+            "test_results/preprocessed/ET/ET_for_MapMyCells.h5ad"
+          ],
+          "is_chunked": false
+        },
+        "IT": {
+          "status": "success",
+          "output_paths": [
+            "test_results/preprocessed/IT/IT_for_MapMyCells.h5ad"
+          ],
+          "is_chunked": false
+        },
+        "Pvalb": {
+          "status": "success",
+          "output_paths": [
+            "test_results/preprocessed/Pvalb/Pvalb_for_MapMyCells.h5ad"
+          ],
+          "is_chunked": false
+        },
+        "Sst": {
+          "status": "success",
+          "output_paths": [
+            "test_results/preprocessed/Sst/Sst_for_MapMyCells.h5ad"
+          ],
+          "is_chunked": false
+        }
+      },
+      "n_successful": 5,
+      "n_failed": 0
+    },
+    "mapping": {
+      "results": {
+        "CT": {
+          "status": "success",
+          "results": [
+            {
+              "input_file": "test_results/preprocessed/CT/CT_for_MapMyCells.h5ad",
+              "output_dir": "test_results/mapping/CT",
+              "runtime_seconds": 0.04921698570251465,
+              "mapping_args": {
+                "query_path": "test_results/preprocessed/CT/CT_for_MapMyCells.h5ad",
+                "output_dir": "/var/folders/y6/g3929gvx2zl3gxgyl4871yd80000gq/T/tmpto9smrq6",
+                "extended_result_dir": "test_results/mapping/CT",
+                "taxonomy_name": "WMB-taxonomy-v1",
+                "random_seed": 42
+              },
+              "result_files": [
+                "test_results/mapping/CT/mapping_results.csv",
+                "test_results/mapping/CT/mapping_results.json"
+              ],
+              "n_cells_processed": 102,
+              "success": true
+            }
+          ],
+          "is_chunked": false
+        },
+        "ET": {
+          "status": "success",
+          "results": [
+            {
+              "input_file": "test_results/preprocessed/ET/ET_for_MapMyCells.h5ad",
+              "output_dir": "test_results/mapping/ET",
+              "runtime_seconds": 0.045588016510009766,
+              "mapping_args": {
+                "query_path": "test_results/preprocessed/ET/ET_for_MapMyCells.h5ad",
+                "output_dir": "/var/folders/y6/g3929gvx2zl3gxgyl4871yd80000gq/T/tmpfasme3fv",
+                "extended_result_dir": "test_results/mapping/ET",
+                "taxonomy_name": "WMB-taxonomy-v1",
+                "random_seed": 42
+              },
+              "result_files": [
+                "test_results/mapping/ET/mapping_results.csv",
+                "test_results/mapping/ET/mapping_results.json"
+              ],
+              "n_cells_processed": 49,
+              "success": true
+            }
+          ],
+          "is_chunked": false
+        },
+        "IT": {
+          "status": "success",
+          "results": [
+            {
+              "input_file": "test_results/preprocessed/IT/IT_for_MapMyCells.h5ad",
+              "output_dir": "test_results/mapping/IT",
+              "runtime_seconds": 0.08757400512695312,
+              "mapping_args": {
+                "query_path": "test_results/preprocessed/IT/IT_for_MapMyCells.h5ad",
+                "output_dir": "/var/folders/y6/g3929gvx2zl3gxgyl4871yd80000gq/T/tmpzfdjqja2",
+                "extended_result_dir": "test_results/mapping/IT",
+                "taxonomy_name": "WMB-taxonomy-v1",
+                "random_seed": 42
+              },
+              "result_files": [
+                "test_results/mapping/IT/mapping_results.csv",
+                "test_results/mapping/IT/mapping_results.json"
+              ],
+              "n_cells_processed": 250,
+              "success": true
+            }
+          ],
+          "is_chunked": false
+        },
+        "Pvalb": {
+          "status": "success",
+          "results": [
+            {
+              "input_file": "test_results/preprocessed/Pvalb/Pvalb_for_MapMyCells.h5ad",
+              "output_dir": "test_results/mapping/Pvalb",
+              "runtime_seconds": 0.08993172645568848,
+              "mapping_args": {
+                "query_path": "test_results/preprocessed/Pvalb/Pvalb_for_MapMyCells.h5ad",
+                "output_dir": "/var/folders/y6/g3929gvx2zl3gxgyl4871yd80000gq/T/tmplbkbl10n",
+                "extended_result_dir": "test_results/mapping/Pvalb",
+                "taxonomy_name": "WMB-taxonomy-v1",
+                "random_seed": 42
+              },
+              "result_files": [
+                "test_results/mapping/Pvalb/mapping_results.csv",
+                "test_results/mapping/Pvalb/mapping_results.json"
+              ],
+              "n_cells_processed": 289,
+              "success": true
+            }
+          ],
+          "is_chunked": false
+        },
+        "Sst": {
+          "status": "success",
+          "results": [
+            {
+              "input_file": "test_results/preprocessed/Sst/Sst_for_MapMyCells.h5ad",
+              "output_dir": "test_results/mapping/Sst",
+              "runtime_seconds": 0.0908958911895752,
+              "mapping_args": {
+                "query_path": "test_results/preprocessed/Sst/Sst_for_MapMyCells.h5ad",
+                "output_dir": "/var/folders/y6/g3929gvx2zl3gxgyl4871yd80000gq/T/tmpp_plymyv",
+                "extended_result_dir": "test_results/mapping/Sst",
+                "taxonomy_name": "WMB-taxonomy-v1",
+                "random_seed": 42
+              },
+              "result_files": [
+                "test_results/mapping/Sst/mapping_results.csv",
+                "test_results/mapping/Sst/mapping_results.json"
+              ],
+              "n_cells_processed": 272,
+              "success": true
+            }
+          ],
+          "is_chunked": false
+        }
+      },
+      "n_successful": 5,
+      "n_failed": 0
+    },
+    "visualization": {
+      "status": "success",
+      "saved_plots": {
+        "f1_heatmap": [
+          "test_results/visualizations/f1_heatmap.png"
+        ],
+        "multi_metric_heatmap": [
+          "test_results/visualizations/multi_metric_heatmap.png"
+        ],
+        "cell_loss_summary": [
+          "test_results/visualizations/cell_loss_summary.png"
+        ]
+      },
+      "output_dir": "test_results/visualizations"
+    },
+    "summary": {
+      "execution_time_seconds": 5.722174882888794,
+      "config": {
+        "h5ad_path": "Resources/13cbaa4d-3ebb-48da-b356-925e92147173.h5ad",
+        "annotation_column": "RNA family",
+        "bootstrap_threshold": 0.7,
+        "mapmycells_target": "WMB-taxonomy-v1",
+        "output_dir": "test_results"
+      },
+      "steps": {
+        "preprocessing": {
+          "status": "success",
+          "n_successful": 5,
+          "n_failed": 0
+        },
+        "mapping": {
+          "status": "success",
+          "n_successful": 5,
+          "n_failed": 0
+        },
+        "processing": {
+          "status": "success"
+        },
+        "visualization": {
+          "status": "success"
+        }
+      }
+    }
+  }
+}

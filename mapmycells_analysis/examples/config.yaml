@@ -1,0 +1,50 @@
+# Example configuration for MapMyCells analysis pipeline
+
+input:
+  # Path to h5ad file containing single-cell data
+  h5ad_path: "data/example_data.h5ad"
+
+  # Column in obs containing cell type annotations to analyze
+  annotation_column: "cluster"
+
+  # Use backed mode for memory efficiency (recommended for large files)
+  backed_mode: true
+
+processing:
+  # Maximum cells per chunk (for files exceeding MapMyCells limits)
+  chunk_size: 100000
+
+  # Bootstrap confidence threshold for filtering cells
+  bootstrap_threshold: 0.8
+
+  # MapMyCells taxonomy target
+  mapmycells_target: "WMB-taxonomy-v1"
+
+  # Maximum file size before chunking (GB)
+  max_file_size_gb: 2.0
+
+output:
+  # Base directory for all results
+  results_dir: "results"
+
+  # Output formats for plots (png, pdf, svg, eps)
+  formats: ["png", "pdf"]
+
+  # Include cell loss reporting in outputs
+  report_cell_loss: true
+
+  # Save intermediate files
+  save_intermediate: true
+
+advanced:
+  # MapMyCells algorithms to use
+  algorithms: ["correlation"]
+
+  # Enable parallel processing (future feature)
+  parallel_processing: false
+
+  # Random seed for reproducibility
+  random_seed: 42
+
+  # Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  log_level: "INFO"

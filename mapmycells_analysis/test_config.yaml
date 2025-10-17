@@ -1,0 +1,22 @@
+input:
+  h5ad_path: "Resources/13cbaa4d-3ebb-48da-b356-925e92147173.h5ad"
+  annotation_column: "RNA family"  # Using RNA family as it has clear cell types
+  backed_mode: false  # Small dataset, can load in memory
+
+processing:
+  chunk_size: 2000  # Small chunks for testing
+  bootstrap_threshold: 0.7  # Slightly lower threshold for testing
+  mapmycells_target: "WMB-taxonomy-v1"
+  max_file_size_gb: 1.0
+
+output:
+  results_dir: "test_results"
+  formats: ["png"]  # Just PNG for faster testing
+  report_cell_loss: true
+  save_intermediate: true
+
+advanced:
+  algorithms: ["correlation"]
+  parallel_processing: false
+  random_seed: 42
+  log_level: "INFO"
